@@ -6,7 +6,7 @@ Cryptography algorithms implemented from scratch to learn the math behind them.
 ## Contents
 
 - `rsa.py`: RSA with small example primes, built on hand-written helpers:
-  - Euclidean and extended Euclidean algorithms
+  - Extended Euclidean algorithm
   - Modular inverse (to find the private exponent `d`)
   - Modular exponentiation by repeated squaring
 
