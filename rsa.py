@@ -1,45 +1,23 @@
-# Euclidean algorithm
-def euclidean(a, b):
-    equations = []
+# Extended euclidean - returns gcd of two numbers as well as x,y such that ax + by = gcd(a,b)
+def extended_euclidean(a, b):
+    if b == 0:
+        return a, 1, 0
+
+    orig_a, orig_b = a, b
+    x0, x1 = 1, 0
 
     while b != 0:
-        q = a // b
-        r = a % b
+        q, a, b = a // b, b, a % b
+        x0, x1 = x1, x0 - q * x1
 
-        equations.append((a, b, q, r))
+    y = (a - orig_a * x0) // orig_b
 
-        a, b = b, r
-
-    return a, equations
-
-
-# Extended euclidean
-def extended_euclidean(a, b):
-    gcd, equations = euclidean(a, b)
-
-    if a == b:
-        return gcd, 1, 0
-
-    coefficients = {gcd: 1}
-
-    for A, B, q, r in reversed(equations):
-        if r == 0 or r not in coefficients:
-            continue
-
-        k = coefficients.pop(r)
-
-        coefficients[A] = coefficients.get(A, 0) + k
-        coefficients[B] = coefficients.get(B, 0) - k * q
-
-    x = coefficients.get(a, 0)
-    y = coefficients.get(b, 0)
-
-    return gcd, x, y
+    return a, x0, y
 
 
 # Mod inverse to find d
 def modular_inverse(e, phi):
-    gcd, x, y = extended_euclidean(e, phi)
+    gcd, x, _ = extended_euclidean(e, phi)
 
     if gcd != 1:
         raise ValueError("Inverse does not exist")
@@ -60,11 +38,6 @@ def modular_exponentiation(base, exponent, modulus):
         exponent = exponent // 2
 
     return result
-
-
-def is_gcd_one(a, b):
-    gcd, _ = euclidean(a, b)
-    return gcd == 1
 
 
 # Key gen
