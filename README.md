@@ -5,21 +5,29 @@ Cryptography algorithms implemented from scratch to learn the math behind them.
 
 ## Contents
 
-- `rsa.py`: RSA with small example primes, built on hand-written helpers:
+- **RSA** (`rsa/`)
   - Extended Euclidean algorithm
-  - Modular inverse (to find the private exponent `d`)
+  - Modular inverse (private exponent `d`)
   - Modular exponentiation by repeated squaring
 
-Run it with:
+- **AES-128** (`aes/`)
+  - Galois Field $\text{GF}(2^8)$ arithmetic via bitwise polynomial operations
+  - S-box computed using Extended Euclidean algorithm + affine transformation
+  - Full 10-round encryption pipeline (`SubBytes`, `ShiftRows`, `MixColumns`, `AddRoundKey`, and `KeyExpansion`)
+  - Verified against official NIST FIPS-197 test vectors
+
+## Run
+
+Requires Python 3 and `numpy` (for AES):
 
 ```sh
-python3 rsa.py
+pip install numpy
+python3 rsa/main.py
+python3 aes/main.py
 ```
-
-## Next
-
-- AES
 
 ## Possible plans
 
+- AES decryption
+- Lattice-based cryptography exploration
 - Port the implementations to C++

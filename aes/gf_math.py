@@ -1,19 +1,6 @@
-import numpy as np
+# THIS TOOK WAYY TOO LONG HOLY SHIT
 
-# Initial state matrix - 4x4=16 bytes with 8 bits each - Total 128 bits
-A = np.zeros((4, 4, 8), dtype=int)
-
-# Convert binary (8 bits) into a polynomial. 
-# We can use binary representations of integers and use bitwise operations to carry out polynomial algebra!!
-def binary_to_field(bits):
-    z = 0
-    for bit in bits:
-        # Shift the current z left by one bit, and push existing bit to the left.
-        z = (z << 1) | int(bit)
-    return z
-
-
-# --- HELPERS FOR EEA (input is bits for all) THIS TOOK WAYY TOO LONG ---
+# --- HELPERS FOR EEA (input is bits for all) --- 
 
 # Returns the degree of a polynomial.
 def poly_deg(bits):
@@ -107,14 +94,8 @@ def field_inv(z):
     return t0
 
 
-def sub_byte(L):
-    raise NotImplementedError ("TODO")
+def field_mul(a, b):
 
+    _, r = poly_div(poly_mul(a, b), 0x11B)
 
-
-def sub_bytes(A):
-
-    for i in range (0, 4):
-        for j in range (0, 4):
-
-            sub_byte()
+    return r
